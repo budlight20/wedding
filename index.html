@@ -6,14 +6,16 @@
   <title>Алексей и Екатерина — Приглашение на свадьбу</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <!-- Шрифты с поддержкой русской каллиграфии -->
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg-outer: #c5d4e2;
-      --blue-main: #a8bfd4;
-      --blue-dark: #7d96ae;
-      --text-main: #333c45;
-      --text-muted: #68737e;
+      --dusty-blue: #9cb5cc;
+      --dusty-blue-dark: #7893ac;
+      --dusty-blue-light: #dce7f1;
+      --silk-bg: #b9cde0;
+      --text-dark: #333b42;
+      --text-gray: #66707a;
       --white: #ffffff;
     }
 
@@ -25,410 +27,403 @@
 
     body {
       font-family: 'Montserrat', sans-serif;
-      background: linear-gradient(180deg, #b9cbdc 0%, #dce6ef 50%, #b9cbdc 100%);
-      color: var(--text-main);
-      line-height: 1.5;
+      background: radial-gradient(circle at 20% 20%, #d9e4ee 0%, #b5c8da 50%, #9cb3c9 100%);
+      color: var(--text-dark);
       display: flex;
       justify-content: center;
-      padding: 20px 12px;
+      padding: 24px 12px;
+      min-height: 100vh;
     }
 
-    .card {
+    /* Основной контейнер карточки */
+    .invitation-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
       background: var(--white);
-      border-radius: 28px;
+      border-radius: 26px;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(61, 82, 102, 0.18);
-    }
-
-    /* Шрифт заголовков */
-    .script-font {
-      font-family: 'Great Vibes', cursive;
-      font-weight: 400;
-    }
-
-    /* 1. Первый экран */
-    .hero {
-      background: radial-gradient(circle at top, #bfd1e2 0%, #9ab3ca 100%);
-      color: var(--white);
-      text-align: center;
-      padding: 36px 24px 0;
+      box-shadow: 0 25px 60px rgba(52, 74, 96, 0.25);
       position: relative;
     }
 
-    .monogram {
-      width: 78px;
-      height: 78px;
+    .script {
+      font-family: 'Alexandra Script', 'Cormorant Garamond', cursive;
+      font-weight: 400;
+    }
+
+    /* 1. ПЕРВЫЙ ЭКРАН (Шёлк + монограмма + имена + бант) */
+    .hero-section {
+      background: 
+        radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.45) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 60%, rgba(112, 142, 170, 0.45) 0%, transparent 60%),
+        linear-gradient(160deg, #b6cbe0 0%, #8ea8c1 55%, #a9c0d6 100%);
+      padding: 36px 20px 0;
+      text-align: center;
+      color: var(--white);
+      position: relative;
+    }
+
+    /* Круглая кружевная монограмма */
+    .monogram-badge {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 22px;
       border-radius: 50%;
-      background: var(--white);
-      color: var(--blue-dark);
-      margin: 0 auto 24px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--dusty-blue-dark);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-      border: 2px solid #e7eff6;
-      font-size: 28px;
+      position: relative;
+      box-shadow: 0 8px 22px rgba(58, 80, 102, 0.18);
+    }
+
+    .monogram-badge::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1.5px dashed #b4c8db;
+    }
+
+    .monogram-letters {
+      font-size: 30px;
       line-height: 1;
+      letter-spacing: -1px;
     }
 
-    .names {
-      font-size: 54px;
-      line-height: 0.95;
-      text-shadow: 0 2px 10px rgba(65, 88, 110, 0.25);
+    .couple-names {
+      font-size: 64px;
+      line-height: 0.85;
+      text-shadow: 0 3px 14px rgba(58, 80, 102, 0.28);
+      margin-bottom: 12px;
     }
 
-    .ampersand {
+    .couple-names .amp {
       display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
       font-size: 24px;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 300;
-      margin: 4px 0;
+      line-height: 1;
+      margin: 2px 0;
+      opacity: 0.9;
     }
 
-    .wedding-date {
-      margin-top: 18px;
-      font-size: 14px;
-      letter-spacing: 1px;
+    .date-text {
+      font-size: 13.5px;
+      letter-spacing: 1.5px;
       font-weight: 400;
+      margin-top: 14px;
       opacity: 0.95;
     }
 
-    /* Декоративный кружевной разделитель с бантом */
-    .lace-divider {
-      margin-top: 28px;
+    /* Кружевная лента и большой шёлковый бант */
+    .lace-transition {
+      margin: 34px -20px 0;
       background: var(--white);
-      border-top: 6px dotted #d7e3ee;
-      padding: 20px 0 10px;
       position: relative;
-      margin-left: -24px;
-      margin-right: -24px;
+      padding-top: 38px;
     }
 
-    .bow-svg {
-      width: 170px;
-      margin-top: -42px;
-      filter: drop-shadow(0 4px 8px rgba(100, 125, 150, 0.15));
+    /* Имитация ажурного кружева по краю */
+    .lace-strip {
+      position: absolute;
+      top: -14px;
+      left: 0;
+      right: 0;
+      height: 28px;
+      background-image: radial-gradient(circle at 14px 14px, var(--white) 10px, transparent 11px),
+                        radial-gradient(circle at 14px 14px, rgba(255,255,255,0.5) 13px, transparent 14px);
+      background-size: 28px 28px;
+      background-repeat: repeat-x;
     }
 
-    /* Общие стили секций */
+    .lace-ribbon-line {
+      position: absolute;
+      top: 12px;
+      left: 0;
+      right: 0;
+      height: 18px;
+      border-top: 1px dashed #c8d7e6;
+      border-bottom: 1px dashed #c8d7e6;
+      background: repeating-linear-gradient(90deg, #f4f8fc 0px, #f4f8fc 6px, #e3edf6 6px, #e3edf6 12px);
+    }
+
+    .bow-wrapper {
+      position: relative;
+      z-index: 2;
+      margin-top: -54px;
+    }
+
+    /* 2. ПРИВЕТСТВИЕ И МУЗЫКА */
     .section {
-      padding: 26px 28px;
+      padding: 24px 28px;
       text-align: center;
       position: relative;
     }
 
-    .section-title {
-      font-size: 40px;
-      color: var(--text-main);
+    .heading-script {
+      font-size: 46px;
+      line-height: 1.05;
+      color: var(--text-dark);
       margin-bottom: 10px;
     }
 
-    .section-text {
-      font-size: 13.5px;
-      color: var(--text-muted);
+    .body-text {
+      font-size: 13px;
+      color: var(--text-gray);
+      line-height: 1.6;
       max-width: 310px;
       margin: 0 auto;
     }
 
-    /* Кнопка музыки */
-    .btn-outline {
+    .music-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       margin-top: 18px;
-      padding: 9px 20px;
+      padding: 8px 20px;
       border-radius: 999px;
-      border: 1px solid #c5d3e0;
-      background: #f8fbfe;
-      color: var(--text-main);
+      border: 1px solid #c9d7e4;
+      background: #fafcfe;
+      color: var(--text-dark);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(130, 155, 180, 0.12);
       transition: 0.2s;
     }
 
-    .btn-outline:hover {
-      background: #edf4fa;
+    .music-pill:hover {
+      background: #eef4fa;
     }
 
-    /* Кнопка основная */
-    .btn-primary {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 11px 28px;
-      border-radius: 999px;
-      background: var(--blue-main);
-      color: var(--white);
-      text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(145, 173, 198, 0.4);
-      transition: 0.2s;
+    /* 3. МЕСТО ВСТРЕЧИ + АКВАРЕЛЬНЫЕ ЦВЕТЫ */
+    .venue-wrapper {
+      position: relative;
+      padding: 26px 20px;
+      margin: 6px 0;
+      background: linear-gradient(180deg, #ffffff 0%, #f5f9fc 50%, #ffffff 100%);
+      text-align: center;
+      overflow: hidden;
     }
 
-    .btn-primary:hover {
-      background: var(--blue-dark);
+    .floral-top-right {
+      position: absolute;
+      top: -6px;
+      right: -10px;
+      width: 125px;
+      pointer-events: none;
+      opacity: 0.9;
     }
 
-    /* 3. Место встречи */
-    .venue-box {
-      background: #f7fafd;
-      border-radius: 20px;
-      padding: 24px 18px;
-      margin: 0 16px;
-      border: 1px solid #e6eef5;
+    .floral-bottom-left {
+      position: absolute;
+      bottom: -8px;
+      left: -10px;
+      width: 125px;
+      pointer-events: none;
+      opacity: 0.9;
+      transform: rotate(180deg);
     }
 
-    .venue-illustration {
-      width: 160px;
-      margin: 6px auto 12px;
+    .manor-svg {
+      width: 195px;
+      margin: 6px auto 10px;
       display: block;
     }
 
-    .venue-name {
+    .venue-title {
+      font-size: 13.5px;
       font-weight: 600;
-      font-size: 14px;
-      margin-bottom: 4px;
+      color: var(--text-dark);
+      margin-bottom: 14px;
     }
 
-    /* 4. Тайминг дня */
-    .timeline {
-      margin-top: 18px;
+    .btn-dusty {
+      display: inline-block;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #aec4d9 0%, #92adc7 100%);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(138, 165, 190, 0.35);
+      transition: 0.2s;
+    }
+
+    .btn-dusty:hover {
+      filter: brightness(0.95);
+    }
+
+    /* 4. ТАЙМИНГ ДНЯ С ИКОНКАМИ */
+    .timeline-list {
+      margin: 18px auto 0;
+      max-width: 335px;
       text-align: left;
-      max-width: 320px;
-      margin-left: auto;
-      margin-right: auto;
     }
 
-    .timeline-item {
+    .t-row {
       display: flex;
-      align-items: flex-start;
-      gap: 14px;
+      align-items: center;
+      gap: 12px;
       padding-bottom: 18px;
       position: relative;
     }
 
-    .timeline-item:not(:last-child)::before {
+    .t-row:not(:last-child)::after {
       content: "";
       position: absolute;
       left: 55px;
-      top: 12px;
-      bottom: -4px;
+      top: 24px;
+      bottom: 2px;
       width: 1px;
-      background: #cbd8e4;
+      background: #c8d7e5;
     }
 
-    .time {
+    .t-time {
       width: 46px;
-      font-family: 'Great Vibes', cursive;
-      font-size: 24px;
-      color: var(--text-main);
+      font-family: 'Alexandra Script', cursive;
+      font-size: 28px;
+      color: var(--text-dark);
       text-align: right;
-      line-height: 1.1;
+      line-height: 1;
     }
 
-    .dot {
-      width: 9px;
-      height: 9px;
+    .t-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--blue-main);
-      margin-top: 6px;
+      background: var(--dusty-blue);
       flex-shrink: 0;
       z-index: 1;
     }
 
-    .event-info {
+    .t-desc {
       flex: 1;
     }
 
-    .event-title {
-      font-size: 13.5px;
+    .t-name {
+      font-size: 13px;
       font-weight: 500;
+      color: var(--text-dark);
     }
 
-    .event-sub {
-      font-size: 11.5px;
-      color: var(--text-muted);
+    .t-sub {
+      font-size: 11px;
+      color: var(--text-gray);
     }
 
-    /* 5. Фото-блок с кулоном */
-    .photo-showcase {
-      background: linear-gradient(135deg, #c9d9e8 0%, #aec4d9 100%);
-      padding: 32px 24px;
+    .t-icon {
+      width: 24px;
+      height: 24px;
+      color: var(--dusty-blue-dark);
+      flex-shrink: 0;
+    }
+
+    /* 5. МЕДАЛЬОН В ФОРМЕ СЕРДЦА НА ШЁЛКЕ */
+    .locket-section {
+      background: 
+        radial-gradient(circle at 70% 30%, rgba(255,255,255,0.5) 0%, transparent 50%),
+        linear-gradient(135deg, #c6d7e7 0%, #9cb5cc 50%, #bed0e2 100%);
+      padding: 36px 20px 26px;
+      position: relative;
       text-align: center;
+      overflow: hidden;
+    }
+
+    .locket-container {
+      width: 250px;
+      height: 220px;
+      margin: 0 auto;
       position: relative;
     }
 
-    .photo-frame {
-      width: 230px;
-      height: 230px;
-      margin: 0 auto;
+    /* Круглая кнопка Play под медальоном */
+    .circle-play {
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      padding: 8px;
-      background: rgba(255, 255, 255, 0.65);
-      box-shadow: 0 12px 28px rgba(66, 90, 114, 0.2);
-    }
-
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      filter: grayscale(20%);
-    }
-
-    .play-circle {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1.5px solid var(--blue-dark);
-      background: var(--white);
-      color: var(--blue-dark);
+      border: 1.5px solid var(--dusty-blue-dark);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--dusty-blue-dark);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 18px auto 0;
+      margin: 14px auto 0;
       cursor: pointer;
+      font-size: 13px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     }
 
-    /* 6. Дресс-код */
-    .palette {
+    /* 6. ДРЕСС-КОД + ПАЛИТРА + СИЛУЭТЫ НАРЯДОВ */
+    .palette-row {
       display: flex;
       justify-content: center;
       gap: 12px;
-      margin: 18px 0;
+      margin: 18px 0 16px;
     }
 
-    .swatch {
+    .color-circle {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 2px solid #fff;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      box-shadow: 0 3px 8px rgba(55, 75, 95, 0.15);
+      border: 2px solid #ffffff;
     }
 
-    .outfits-hint {
+    .dress-subtitle {
       font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
+      color: var(--text-gray);
+      margin-bottom: 14px;
     }
 
-    .outfit-icons {
+    .attire-row {
       display: flex;
       justify-content: center;
-      align-items: center;
-      gap: 14px;
-      color: var(--blue-dark);
-      font-size: 12px;
+      align-items: flex-end;
+      gap: 16px;
+      margin-top: 6px;
     }
 
-    /* 7. Детали и анкета */
-    .rsvp-section {
-      background: #f4f8fc;
-      padding: 32px 24px 20px;
+    /* 7. ДЕТАЛИ И АНКЕТА + ЛЕБЕДИ */
+    .rsvp-footer {
+      background: linear-gradient(180deg, #f6f9fc 0%, #e8f0f7 100%);
+      padding: 30px 24px 0;
       text-align: center;
     }
 
-    .swans-footer {
-      margin-top: 24px;
-      opacity: 0.85;
+    .swans-art {
+      margin-top: 22px;
+      display: block;
+      width: 100%;
     }
 
-    /* Всплывающее окно анкеты */
-    .modal {
+    /* Модальное окно анкеты */
+    .modal-bg {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(33, 47, 61, 0.55);
+      background: rgba(35, 48, 62, 0.55);
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 100;
+      z-index: 999;
     }
 
-    .modal.open {
+    .modal-bg.active {
       display: flex;
     }
 
-    .modal-content {
+    .modal-card {
       background: var(--white);
-      border-radius: 22px;
-      padding: 26px 22px;
+      border-radius: 24px;
+      padding: 28px 22px;
       width: 100%;
-      max-width: 380px;
-      text-align: center;
+      max-width: 370px;
       position: relative;
-    }
-
-    .close-modal {
-      position: absolute;
-      top: 14px;
-      right: 18px;
-      font-size: 22px;
-      border: none;
-      background: none;
-      cursor: pointer;
-      color: var(--text-muted);
-    }
-
-    .form-group {
-      margin-top: 12px;
-      text-align: left;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      margin-bottom: 4px;
-      color: var(--text-muted);
-    }
-
-    .form-group input, .form-group select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid #d1dde8;
-      font-family: inherit;
-      font-size: 13px;
-    }
-  </style>
-</head>
-<body>
-
-  <main class="card">
-    <!-- 1. Главный экран -->
-    <header class="hero">
-      <div class="monogram script-font">А &amp; Е</div>
-      <h1 class="names script-font">
-        Алексей
-        <span class="ampersand">&amp;</span>
-        Екатерина
-      </h1>
-      <p class="wedding-date">18 сентября 2027 года</p>
-
-      <div class="lace-divider">
-        <!-- Иллюстрация банта -->
-        <svg class="bow-svg" viewBox="0 0 200 90" fill="none" xmlns="http://w3.org">
-          <path d="M95 42C75 20 35 12 25 32C15 52 58 55 95 45Z" fill="#EBF2F8" stroke="#9EB6CC" stroke-width="2"/>
-          <path d="M105 42C125 20 165 12 175 32C185 52 142 55 105 45Z" fill="#EBF2F8" stroke="#9EB6CC" stroke-width="2"/>
-          <path d="M92 48L62 82L78 85L98 50Z" fill="#DCE7F2" stroke="#9EB6CC" stroke-width="1.5"/>
-          <path d="M108 48L138 82L122 85L102 50Z" fill="#DCE7F2" stroke="#9EB6CC" stroke-width="1.5"/>
-          <rect x="91" y="36" width="18" height="16" rx="6" fill="#FFFFFF" stroke="#9EB6CC" stroke-width="2"/>
-        </svg>
-      </div>
-    </header>
-
-    <!-- 2. Приветствие и музыка -->
-    <section class="section">
-      <h2 class="section-title script-font">Дорогие близкие!</h2>
-      <p class="section-text">
-        Дорогие родные и близкие!<br>
-        Мы будем счастливы разделить с вами этот особенный день, когда станем семьёй.
-      </p>
-      <button class="btn-outline" id="musicBtn" onclick="toggleMusic()">
-        <span id="musicIcon">🎵</span>
+      text-align: center;
